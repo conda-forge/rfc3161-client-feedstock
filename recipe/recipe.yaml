@@ -1,8 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
 context:
   version: "1.0.9"
+  # can be removed to use `conda-forge-pinning`, which defines this as "last-closed migration"
   python_check_max: "3.15"
+  # can be removed after https://github.com/conda-forge/cargo-auditable-feedstock/issues/9
   cargo_wrapper: cargo-auditable-wrapper${{ ".bat" if win else ".sh" }}
 
 package:
@@ -60,8 +63,8 @@ requirements:
       else:
         - python
   run:
-    - python
     - cryptography >=43
+    - python
     - if: is_abi3
       then:
         - python >=${{ python_min }}
